@@ -3,6 +3,8 @@ library(tidyverse)
 library(ggplot2)
 library(lubridate)
 
+# covid.csv was too large to upload to github
+# but it's just csv file downloaded from the covid website
 covid <- read_csv("covid.csv")
 
 covid <- covid %>% 
