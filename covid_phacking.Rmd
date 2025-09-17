@@ -1,0 +1,36 @@
+```{r,eval = TRUE}
+library(tidyverse)
+library(ggplot2)
+library(lubridate)
+
+covid <- read_csv("covid.csv")
+
+covid <- covid %>% 
+  mutate(year = year(date),
+         letter = substr(country, 1, 1))
+
+
+covid %>% 
+  filter(letter %in% c("A", "Z")) %>% 
+  ggplot(aes(date, total_cases_per_million, color = letter)) +
+  geom_smooth(method = "gam", se = TRUE) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(size = 10, color = "black"),
+        axis.title.x = element_text(size = 16),
+        axis.title.y = element_text(size = 16))
+
+covid_test_data <- covid %>% 
+  filter(letter %in% c("A", "Z"),
+         year == 2025)
+
+t.test(total_cases_per_million ~ letter, data = covid_test_data)
+
+```
+
+We wanted to determine the relationship between the starting letter of a country and the number of COVID-19 cases per million. We found that countries starting with the letter A were significantly (pval < 0.05) more likely to have more total COVID-19 cases per million than countries beginning with the letter Z in 2025. This data suggests that people living in countries starting with the letter A are more likely to contract COVID-19 than people in countries beginning with Z.
+
+
+
+
+
+
